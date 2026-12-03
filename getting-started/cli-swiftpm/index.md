@@ -5,7 +5,7 @@ title: Build a Command-line Tool
 
 > The source code for this guide can be found [on GitHub](https://github.com/swiftlang/swift-getting-started-cli)
 
-In this guide we'll build `mycli`, a small tool that prints messages as ASCII art. Along the way we'll parse command-line arguments, add a package dependency, write tests, and build a single binary that runs on any Linux machine. The same code works on macOS, Linux, and Windows.
+In this guide we'll build `mycli`, a small tool that prints messages as ASCII art. Along the way we'll parse command-line arguments, add a package dependency, write tests, and build a single static binary that runs on Linux without installing Swift. The same code works on macOS, Linux, and Windows.
 
 {% include getting-started/_installing.md %}
 
@@ -32,7 +32,7 @@ This creates the following files:
         └── MyCLITests.swift
 ~~~
 
-`Package.swift` is the package manifest, which describes the package's targets and dependencies. The `tool` template already depends on [Swift Argument Parser](https://github.com/apple/swift-argument-parser), an open-source library for parsing command-line arguments.
+`Package.swift` is the package manifest, which describes the package's targets and dependencies. The `tool` template already depends on [Swift Argument Parser](https://github.com/apple/swift-argument-parser), an open source library for parsing command-line arguments.
 
 `Sources/MyCLI/MyCLI.swift` is the entry point of the tool, and `Tests/MyCLITests/MyCLITests.swift` is where its tests live.
 
@@ -242,7 +242,7 @@ Install the SDK that matches your Swift toolchain. For Swift {{ site.data.builds
 $ swift sdk install {{ base_url }}_static-linux-{{ platform.version }}.artifactbundle.tar.gz --checksum {{ platform.checksum }}
 ~~~
 
-> Note: On macOS, the Static Linux SDK needs the open-source toolchain from [swift.org/install](/install/macos/), not the one included with Xcode.
+> Note: On macOS, the Static Linux SDK needs the open source toolchain from [swift.org/install](/install/macos/), not the one included with Xcode.
 
 Then build for Linux:
 
