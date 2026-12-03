@@ -117,10 +117,10 @@ struct MyCLI: ParsableCommand {
 The `@main` attribute marks `MyCLI` as the tool's entry point. Each property declares part of the command-line interface:
 
 - `@Argument` is a positional value, here the message to print.
-- `@Option` is a named value. `count` is an `Int`, so Argument Parser converts and checks the input for us, and `.shortAndLong` accepts both `-c` and `--count`.
+- `@Option` is a named value. `count` is an `Int`, so `ArgumentParser` converts and checks the input for us, and `.shortAndLong` accepts both `-c` and `--count`.
 - `@Flag` is a Boolean that is `true` when present.
 
-Argument Parser calls `validate()` after parsing for any extra checks, then calls `run()`. `commandName` sets the name shown in help, which is also the name we'll install the tool under later.
+`ArgumentParser` calls `validate()` after parsing for any extra checks, then calls `run()`. `commandName` sets the name shown in help, which is also the name we'll install the tool under later.
 
 Let's try it:
 
@@ -134,7 +134,7 @@ $ swift run MyCLI "Hello, Swift!"
                                 |/                                          
 ~~~
 
-Argument Parser generates help from our declarations:
+`ArgumentParser` generates help from our declarations:
 
 ~~~no-highlight
 $ swift run MyCLI --help
@@ -151,7 +151,7 @@ OPTIONS:
   -h, --help              Show help information.
 ~~~
 
-Argument Parser reports errors, including the one from our `validate()`, with usage information:
+`ArgumentParser` reports errors, including the one from our `validate()`, with usage information:
 
 ~~~no-highlight
 $ swift run MyCLI Hi --count three
@@ -217,7 +217,7 @@ If your shell can't find `mycli`, add `~/.local/bin` to your `PATH`.
 
 > Tip: On Windows, copy `MyCLI.exe` to a directory that's listed in your `Path` environment variable instead.
 
-Argument Parser can also generate shell completion scripts for zsh, bash, and fish, so `mycli` gets tab completion like any other tool:
+`ArgumentParser` can also generate shell completion scripts for zsh, bash, and fish, so `mycli` gets tab completion like any other tool:
 
 ~~~bash
 $ mycli --generate-completion-script zsh
@@ -225,7 +225,7 @@ $ mycli --generate-completion-script zsh
 
 See [Generating and Installing Completion Scripts](https://swiftpackageindex.com/apple/swift-argument-parser/documentation/argumentparser/installingcompletionscripts) for where to save the script for your shell.
 
-Argument Parser also includes a plugin that generates a man page from the same declarations: `swift package generate-manual`.
+`ArgumentParser` also includes a plugin that generates a man page from the same declarations: `swift package generate-manual`.
 
 ## Ship a static Linux binary
 
@@ -262,7 +262,7 @@ Use `aarch64-swift-linux-musl` instead to build for ARM64 Linux.
 
 You've built, tested, installed, and cross-compiled a command-line tool in Swift. Here are some places to go next:
 
-- **Argument Parser**: The [documentation](https://swiftpackageindex.com/apple/swift-argument-parser/documentation/argumentparser) covers [subcommands](https://swiftpackageindex.com/apple/swift-argument-parser/documentation/argumentparser/commandsandsubcommands), custom completions, and [`AsyncParsableCommand`](https://swiftpackageindex.com/apple/swift-argument-parser/documentation/argumentparser/asyncparsablecommand) for tools that use Swift concurrency.
+- **`ArgumentParser`**: The [documentation](https://swiftpackageindex.com/apple/swift-argument-parser/documentation/argumentparser) covers [subcommands](https://swiftpackageindex.com/apple/swift-argument-parser/documentation/argumentparser/commandsandsubcommands), custom completions, and [`AsyncParsableCommand`](https://swiftpackageindex.com/apple/swift-argument-parser/documentation/argumentparser/asyncparsablecommand) for tools that use Swift concurrency.
 - **Run other programs**: [Subprocess](https://github.com/swiftlang/swift-subprocess) launches child processes and streams their output using async/await.
 - **Work with the system**: [Swift System](https://github.com/apple/swift-system) provides idiomatic interfaces to system calls and file paths, [SwiftLog](https://github.com/apple/swift-log) adds structured logging, and [Swift Configuration](https://github.com/apple/swift-configuration) reads settings from files and environment variables.
 - **Make your CLI look great**: [Noora](https://github.com/tuist/Noora) provides prompts, progress indicators, and other terminal UI components.
