@@ -63,7 +63,7 @@ The original C code stored these points in one struct with eight arrays. This is
 
 The initial cross-language bridging code we wrote prioritized expediency, safety, and simplicity by copying the glyph's data from its C struct into Swift and then back after the program completed. Initially, those copies accounted for around 20% of the new interpreter's runtime. In the end we wound up using projection types that provide safe access to the underlying C structure. Swift thus gives us readability without copying or otherwise transforming the underlying data structure.
 
-Following WebKit's [Safer Swift Guidelines](https://github.com/WebKit/WebKit/wiki/Safer-Swift-Guidelines), the example below demonstrates how to wrap a bridged structure from C in a projection type that uses [`Ref`](https://github.com/apple/swift-collections/blob/main/Sources/ContainersPreview/Types/Ref.swift) for lifetime safety, brokers bounds-safe access to the underlying data, and returns idiomatic Swift types to its callers. All `unsafe` expressions bear `// SAFETY:` comments that document the safety invariants and the reasoning which guarantees that they are true.
+Following WebKit's [Safer Swift Guidelines](https://github.com/WebKit/WebKit/wiki/Safer-Swift-Guidelines), the example below demonstrates how to wrap a bridged structure from C in a projection type that uses [`Ref`](https://docs.swift.org/latest/documentation/swift/ref/) for lifetime safety, brokers bounds-safe access to the underlying data, and returns idiomatic Swift types to its callers. All `unsafe` expressions bear `// SAFETY:` comments that document the safety invariants and the reasoning which guarantees that they are true.
 
 ```swift
 @safe struct Zone: ~Copyable, ~Escapable {
@@ -78,7 +78,7 @@ Following WebKit's [Safer Swift Guidelines](https://github.com/WebKit/WebKit/wik
 
   func readContour(index: Int) -> ClosedRange<Int> {
     precondition(0..<contourCount ~= index)
-    // SAFETY: `index` is bounds checked above; `_element.pointee.sp` and `_element.pointee.ep`
+    // SAFETY: `index` is bounds checked above; `_element.value.sp` and `_element.value.ep`
     // are live arrays of length `maxContourCount` per `init(wrapping:)` premises.
     return unsafe Int(_element.value.sp[index])...Int(_element.value.ep[index])
   }
