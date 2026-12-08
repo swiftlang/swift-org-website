@@ -1,3 +1,9 @@
+- checksum: a6b204d1a286d251eefc936f3374b5544280c3b304878d08aad6136f5318a310
+  date: 2026-12-07 10:10:00-06:00
+  dir: swift-DEVELOPMENT-SNAPSHOT-2026-12-07-a
+  download: swift-DEVELOPMENT-SNAPSHOT-2026-12-07-a_android.artifactbundle.tar.gz
+  download_signature: swift-DEVELOPMENT-SNAPSHOT-2026-12-07-a_android.artifactbundle.tar.gz.sig
+  name: Swift SDK for Android Development Snapshot
 - checksum: 1583a6b6309f61944b7e983fadc5ee892d467f835ef3612fffc03dab214f0c69
   date: 2026-12-01 10:10:00-06:00
   dir: swift-DEVELOPMENT-SNAPSHOT-2026-12-01-a
