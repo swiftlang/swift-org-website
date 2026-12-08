@@ -145,6 +145,8 @@
       url: /android-workgroup/
     - title: Windows
       url: /windows-workgroup/
+    - title: WebAssembly
+      url: /wasm-workgroup/
     - section: Governance
     - title: Code of Conduct
       url: /code-of-conduct/
