@@ -85,6 +85,12 @@ struct Tool {
       .init(branch: ._6_4_x, platform: .fedora39),
       .init(branch: ._6_4_x, platform: .ubuntu2004),
       .init(branch: ._6_4_x, platform: .ubuntu2604),
+      .init(branch: ._6_5_x, platform: .amazonlinux2),
+      .init(branch: ._6_5_x, platform: .centos7),
+      .init(branch: ._6_5_x, platform: .debian13),
+      .init(branch: ._6_5_x, platform: .fedora39),
+      .init(branch: ._6_5_x, platform: .ubuntu2004),
+      .init(branch: ._6_5_x, platform: .windows10),
     ]
     for branch in Components.Schemas.KnownSourceBranch.allCases {
       for platform in Components.Schemas.KnownPlatformIdentifier.allCases {

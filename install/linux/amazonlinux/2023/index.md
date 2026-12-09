@@ -13,11 +13,11 @@ title: Install Swift
   docker_tag="nightly-amazonlinux2023"
   development_builds=site.data.builds.development.amazonlinux2023
   aarch64_development_builds=site.data.builds.development.amazonlinux2023-aarch64
-  development_2="release/6.4.x"
-  docker_tag_2="nightly-6.4.x-amazonlinux2023"
-  development_builds_2=site.data.builds.swift-6_4_x-branch.amazonlinux2023
-  aarch64_development_builds_2=site.data.builds.swift-6_4_x-branch.amazonlinux2023-aarch64
-  branch_dir_2="swift-6.4.x-branch"
+  development_2="release/6.5.x"
+  docker_tag_2="nightly-6.5.x-amazonlinux2023"
+  development_builds_2=site.data.builds.swift-6_5_x-branch.amazonlinux2023
+  aarch64_development_builds_2=site.data.builds.swift-6_5_x-branch.amazonlinux2023-aarch64
+  branch_dir_2="swift-6.5.x-branch"
 %}
 
 {% include /new-includes/components/linux-releases.html

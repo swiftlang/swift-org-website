@@ -1,0 +1,4 @@
+---
+layout: none
+---
+{{ site.data.builds.swift-6_5_x-branch.static-sdk | jsonify }}
