@@ -4,6 +4,12 @@
   download: swift-DEVELOPMENT-SNAPSHOT-2026-12-08-a_static-linux-0.1.0.artifactbundle.tar.gz
   download_signature: swift-DEVELOPMENT-SNAPSHOT-2026-12-08-a_static-linux-0.1.0.artifactbundle.tar.gz.sig
   name: Swift Static SDK Development Snapshot
+- checksum: 4822ef18f285e0ec72d3db576ed16fec724817c19921390c72c1b414c63c5be8
+  date: 2026-12-08 10:10:00-06:00
+  dir: swift-DEVELOPMENT-SNAPSHOT-2026-12-08-a
+  download: swift-DEVELOPMENT-SNAPSHOT-2026-12-08-a_static-linux-0.1.0.artifactbundle.tar.gz
+  download_signature: swift-DEVELOPMENT-SNAPSHOT-2026-12-08-a_static-linux-0.1.0.artifactbundle.tar.gz.sig
+  name: Swift Static SDK Development Snapshot
 - checksum: f2cc8360359192c511c618969484ac1825c0b4e1bd37c84d2478cba25ce64c57
   date: 2026-12-07 10:10:00-06:00
   dir: swift-DEVELOPMENT-SNAPSHOT-2026-12-07-a
