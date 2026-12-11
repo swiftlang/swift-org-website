@@ -1,3 +1,9 @@
+- checksum: 47f60ab11822d75013e7848c5f663096aada8eb7f00ca776824623ef431d520f
+  date: 2026-12-09 10:10:00-06:00
+  dir: swift-6.5.x-DEVELOPMENT-SNAPSHOT-2026-12-09-a
+  download: swift-6.5.x-DEVELOPMENT-SNAPSHOT-2026-12-09-a_static-linux-0.1.0.artifactbundle.tar.gz
+  download_signature: swift-6.5.x-DEVELOPMENT-SNAPSHOT-2026-12-09-a_static-linux-0.1.0.artifactbundle.tar.gz.sig
+  name: Swift Static SDK Development Snapshot
 - checksum: 4dd067eb855a2f5fc76a8529c8be9e99a7d28bcfb8ca3a307c7c8097fd3e2290
   date: 2026-12-08 10:10:00-06:00
   dir: swift-6.5.x-DEVELOPMENT-SNAPSHOT-2026-12-08-a
