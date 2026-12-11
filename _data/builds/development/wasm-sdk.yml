@@ -1,3 +1,9 @@
+- checksum: 1e58b1df4b03ca92dd63790415e6388d499d7f983fedb027ad16081a2d3f07d3
+  date: 2026-12-10 10:10:00-06:00
+  dir: swift-DEVELOPMENT-SNAPSHOT-2026-12-10-a
+  download: swift-DEVELOPMENT-SNAPSHOT-2026-12-10-a_wasm.artifactbundle.tar.gz
+  download_signature: swift-DEVELOPMENT-SNAPSHOT-2026-12-10-a_wasm.artifactbundle.tar.gz.sig
+  name: Swift Wasm SDK Development Snapshot
 - checksum: d50ddcf7c7dff9b80e449b10b8791a97c33a6f24304761b23cbe7de686e1627a
   date: 2026-12-09 10:10:00-06:00
   dir: swift-DEVELOPMENT-SNAPSHOT-2026-12-09-a
