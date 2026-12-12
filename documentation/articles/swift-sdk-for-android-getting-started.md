@@ -91,6 +91,20 @@ $ export ANDROID_NDK_HOME=$PWD/android-ndk-r30
 
 *If you have already installed the NDK in a different location, you can simply set the `ANDROID_NDK_HOME` environment variable to that location.*
 
+Use the same NDK version that the Swift SDK for Android was built with, LTS version 30. The Swift runtime libraries in the SDK need a symbol from the C++ standard library of that NDK, and older NDKs don't have it. With an older NDK, depending on how you build, the link fails:
+
+```console
+ld.lld: error: undefined symbol: std::__ndk1::__hash_memory(void const*, unsigned long)
+```
+
+or the build succeeds, but the program fails when it starts on the device:
+
+```console
+CANNOT LINK EXECUTABLE "/data/local/tmp/hello": cannot locate symbol "_ZNSt6__ndk113__hash_memoryEPKvm" referenced by "/data/local/tmp/libswiftCore.so"...
+```
+
+The same error appears, naming your program or a Swift library, when the `libc++_shared.so` that you copy to the device, or package in your app, comes from an older NDK. In an Android app, it shows up as `java.lang.UnsatisfiedLinkError: dlopen failed: cannot locate symbol "_ZNSt6__ndk113__hash_memoryEPKvm"`. To fix either error, use NDK r30 to build, and copy `libc++_shared.so` from the same NDK.
+
 At this point, you will have a fully working cross-compilation toolchain for Android.
 
 ### Hello World on Android
