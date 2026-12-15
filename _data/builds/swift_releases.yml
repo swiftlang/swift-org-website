@@ -3227,3 +3227,90 @@
       archs:
         - x86_64
         - arm64
+- name: "6.4.4"
+  tag: swift-6.4.4-RELEASE
+  xcode: Xcode 27.3
+  xcode_release: true
+  date: 2026-12-14
+  platforms:
+    - name: Ubuntu 22.04
+      platform: Linux
+      docker: 6.4.4-jammy
+      archs:
+        - x86_64
+        - aarch64
+    - name: Ubuntu 24.04
+      platform: Linux
+      docker: 6.4.4-noble
+      archs:
+        - x86_64
+        - aarch64
+    - name: Ubuntu 26.04
+      platform: Linux
+      docker: 6.4.4-resolute
+      archs:
+        - x86_64
+        - aarch64
+    - name: Debian 12
+      platform: Linux
+      docker: 6.4.4-bookworm
+      archs:
+        - x86_64
+        - aarch64
+    - name: Debian 13
+      platform: Linux
+      docker: 6.4.4-trixie
+      archs:
+        - x86_64
+        - aarch64
+    - name: Fedora 41
+      platform: Linux
+      docker: 6.4.4-fedora41
+      archs:
+        - x86_64
+        - aarch64
+    - name: Amazon Linux 2023
+      platform: Linux
+      docker: 6.4.4-amazonlinux2023
+      archs:
+        - x86_64
+        - aarch64
+    - name: Red Hat Universal Base Image 9
+      platform: Linux
+      docker: 6.4.4-rhel-ubi9
+      dir: ubi9
+      archs:
+        - x86_64
+        - aarch64
+    - name: Red Hat Universal Base Image 10
+      platform: Linux
+      docker: 6.4.4-rhel-ubi10
+      dir: ubi10
+      archs:
+        - x86_64
+        - aarch64
+    - name: Windows 10
+      platform: Windows
+      docker: 6.4.4-windowsservercore-ltsc2022
+      archs:
+        - x86_64
+        - arm64
+    - name: Static SDK
+      platform: static-sdk
+      version: 0.1.0
+      checksum: 3360d7f1266fa76c74dd5ab91faab000486d536b3fcebea7166e36580c398e2c
+      archs:
+        - x86_64
+        - arm64
+    - name: Wasm SDK
+      platform: wasm-sdk
+      checksum: 01e9c7af493f398d545050d5279901fff0fd9f3d0bd2fb345fd5ea862063a734
+      archs:
+        - x86_64
+        - arm64
+    - name: Android SDK
+      platform: android-sdk
+      checksum: 02cbb6152920de71709c135d21e4b6797ee136825f834ed68396246f4a20f770
+      archs:
+        - x86_64
+        - arm64
