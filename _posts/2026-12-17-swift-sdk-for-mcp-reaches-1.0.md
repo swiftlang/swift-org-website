@@ -166,7 +166,7 @@ On the client, timeouts and retries are opt-in settings: a per-request timeout t
 progress arrives, and a retry policy with exponential backoff and `Retry-After` handling that,
 by default, retries only methods that are safe to repeat.
 
-### Stateless HTTP Serving
+### Stateless HTTP serving
 
 `StatelessHTTPServerTransport` serves 2026-07-28 clients over HTTP without sessions. The HTTP
 transports don't open sockets themselves: your HTTP server converts each request to an `HTTPRequest`,
