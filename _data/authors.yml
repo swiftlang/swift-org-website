@@ -685,3 +685,23 @@ samkhouri:
     name: Sam Khouri
     github: bkhouri
     about: "Sam is a contributor to Swift Package Manager and is a member of the Contributor Experience Workgroup, where he helps organize the Swift Google Summer of Code program."
+
+jeanmatthieu:
+    name: Jean-Matthieu Schaffhauser
+    github: jeanmatthieu
+    about: "Jean-Matthieu is a maintainer of the MCP Swift SDK."
+
+andreyvelich:
+    name: Andrey Velichkevich
+    github: andreyvelich
+    about: "Andrey is a maintainer of the MCP Swift SDK, Kubernetes, and Kubeflow projects."
+
+varun06:
+    name: Varun Kumar
+    github: varun06
+    about: "Varun is a maintainer of the MCP Swift SDK."
+
+dsp:
+    name: David Soria Parra
+    github: dsp
+    about: "David is a co-creator of the Model Context Protocol."

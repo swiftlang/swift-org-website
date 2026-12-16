@@ -1,0 +1,266 @@
+---
+layout: new-layouts/post
+published: true
+date: 2026-12-17 9:00:00
+title: 'The Official Swift SDK for MCP Reaches 1.0'
+author: [jeanmatthieu, andreyvelich, varun06, dsp]
+category: 'Community'
+---
+
+_This guest blog post is written by members of the Model Context Protocol project who maintain the Swift SDK._
+
+The [Model Context Protocol](https://modelcontextprotocol.io) (MCP) is an open protocol that lets
+applications built on large language models discover and call tools, read resources, and use prompts
+that other programs provide. Coding agents, IDEs, and AI applications use it to connect a model to
+the systems around it: a build tool, a database, a calendar, or your app.
+
+Today, we've released version 1.0 of the [MCP Swift SDK](https://github.com/modelcontextprotocol/swift-sdk),
+the official Swift implementation of MCP. The SDK is open source, maintained by the community and
+in collaboration with Apple. With it, you can write MCP servers that make your Swift code available
+to any MCP client, and MCP clients that connect your app to any MCP server, on every Apple platform and on Linux.
+
+The 1.0 release brings a stable API to the SDK and support for the latest MCP specification.
+The MCP project has also named it [a Tier 1 SDK](https://modelcontextprotocol.io/community/sdk-tiers),
+meaning it is now fully supported (including issue triage within 2 business days and critical bug
+resolution within 7 days), and it scores 100% for both clients and servers
+[on the official MCP conformance suite](https://github.com/modelcontextprotocol/conformance).
+
+## Why Swift for MCP
+
+An MCP server usually runs close to the data and systems it exposes, and an MCP client runs inside
+the app that talks to the model. Swift is a good fit for both:
+
+- **Swift concurrency throughout.** `Client`, `Server`, and every transport are actors, handlers
+  are `async` closures, and the library builds with strict concurrency checking.
+- **One codebase on every platform.** The SDK runs on macOS, iOS, iPadOS, tvOS, watchOS, visionOS,
+  and Linux, including the static Linux SDK. The same server can run inside a Mac app over stdio or
+  as a static Linux binary behind a load balancer.
+- **Typed from end to end.** A tool's arguments can decode into your own `Decodable` type and its result
+  can be any `Encodable` value. Each MCP method is a Swift type with `Codable` parameters and results,
+  and the client offers typed methods such as `listTools()` and `callTool(name:arguments:)`.
+
+## Getting Started
+
+Add the package to your `Package.swift`:
+
+```swift
+.package(url: "https://github.com/modelcontextprotocol/swift-sdk.git", from: "1.0.0")
+```
+
+Then add the library to your target:
+
+```swift
+.product(name: "MCP", package: "swift-sdk")
+```
+
+Here is a complete server with one tool, running over stdio:
+
+```swift
+import MCP
+
+let server = Server(name: "hello-server", version: "1.0.0")
+
+await server.addTool(
+    Tool(
+        name: "greet",
+        description: "Greets someone by name",
+        inputSchema: [
+            "type": "object",
+            "properties": ["name": ["type": "string", "description": "Who to greet"]],
+            "required": ["name"],
+        ])
+) {
+    arguments, _ in
+    let name = arguments["name"]?.stringValue ?? "world"
+    return .text("Hello, \(name)!")
+}
+
+try await server.start(transport: StdioTransport())
+try await server.waitUntilFinished()
+```
+
+`addTool` lists the tool in `tools/list`, routes `tools/call` to its handler, and turns on the server's
+`tools` capability, so there is nothing else to declare. Build it, and any MCP host that launches
+local servers, such as a coding agent or [the MCP Inspector](https://github.com/modelcontextprotocol/inspector),
+can call `greet`.
+
+On the other side, a client connects to a server and calls its tools:
+
+```swift
+import MCP
+
+let client = Client(name: "my-app", version: "1.0.0")
+try await client.connect(transport: HTTPClientTransport(endpoint: serverURL))
+
+let tools = try await client.listTools().tools
+let result = try await client.callTool(name: "greet", arguments: ["name": "Swift"])
+print(result.content.first?.textValue ?? "")
+```
+
+The [quick start](https://github.com/modelcontextprotocol/swift-sdk/blob/main/docs/quick_start.md)
+walks through stdio and HTTP servers and clients, and the repository includes runnable examples.
+
+## Highlights
+
+### A High-Level Server API
+
+You register tools, prompts, resources, and completions one at a time, and the server takes care of
+the protocol around them: listing, dispatch, argument checks, and capabilities. A tool's arguments
+can decode into a `Decodable` type, and its result can be an `Encodable` value, which the server
+sends as structured content along with its JSON as text:
+
+```swift
+import MCP
+
+struct ForecastQuery: Decodable, Sendable {
+    let city: String
+    let days: Int
+}
+
+struct Forecast: Encodable, Sendable {
+    let city: String
+    let highs: [Double]
+}
+
+let forecastTool = Tool(
+    name: "get_forecast",
+    description: "Daily highs for a city",
+    inputSchema: [
+        "type": "object",
+        "properties": [
+            "city": ["type": "string"],
+            "days": ["type": "integer", "minimum": 1, "maximum": 7],
+        ],
+        "required": ["city", "days"],
+    ],
+    annotations: [.readOnly]
+)
+
+await server.addTool(forecastTool, arguments: ForecastQuery.self, output: Forecast.self) {
+    query, _ in
+    guard (1...7).contains(query.days) else {
+        throw MCPError.invalidParams("days must be between 1 and 7")
+    }
+    return Forecast(city: query.city, highs: (1...query.days).map { 18 + Double($0) })
+}
+
+```
+
+When the arguments don't decode, the model gets a tool error it can correct, rather than a protocol error. Resources work the same way, including URI templates, whose variables arrive decoded:
+
+```swift
+try await server.addResourceTemplate(
+    Resource.Template(
+        uriTemplate: "file:///project/{+path}", name: "project-file",
+        mimeType: "text/plain")
+) { uri, variables, _ in
+    [.text("Contents of \(variables["path"] ?? "")", uri: uri)]
+}
+```
+
+Each `add` method returns a registration whose `remove()` takes the item away again. Adding or
+removing one while the server runs sends the matching `list_changed` notification to connected clients,
+in both protocol eras. When you need full control, `setHandler(for:_:)` still installs a handler for any MCP method.
+
+On the client, timeouts and retries are opt-in settings: a per-request timeout that can reset when
+progress arrives, and a retry policy with exponential backoff and `Retry-After` handling that,
+by default, retries only methods that are safe to repeat.
+
+### Stateless HTTP Serving
+
+`StatelessHTTPServerTransport` serves 2026-07-28 clients over HTTP without sessions. The HTTP
+transports don't open sockets themselves: your HTTP server converts each request to an `HTTPRequest`,
+passes it to the transport, and writes the response back, so the SDK fits into the server framework
+you already use. The repository includes [a complete example](https://github.com/modelcontextprotocol/swift-sdk/blob/main/Examples/http-server/main.swift)
+built on SwiftNIO that serves stateful sessions and stateless requests from one endpoint.
+
+### Foundation Models
+
+On macOS 26, iOS 26, iPadOS 26, and visionOS 26 and later, the SDK connects MCP to
+[the Foundation Models](https://developer.apple.com/documentation/foundationmodels) framework in both directions.
+
+A server can publish an existing `FoundationModels.Tool` unchanged. Its `@Generable` arguments become
+the MCP input schema, so the same tool serves a local `LanguageModelSession` and remote MCP clients:
+
+```swift
+import FoundationModels
+
+struct UVIndexTool: FoundationModels.Tool {
+    let name = "get_uv_index"
+    let description = "Today's UV index for a city"
+
+    @Generable
+    struct Arguments {
+        @Guide(description: "City name")
+        var city: String
+    }
+
+    func call(arguments: Arguments) async throws -> String {
+        "The UV index in \(arguments.city) is 5."
+    }
+}
+
+try await server.addTool(UVIndexTool(), annotations: [.readOnly])
+```
+
+`addTool` also takes a closure with `@Generable` argument and output types, so you can write a tool
+for MCP clients with the same types you use with the on-device model. A client can hand a server's
+tools to the on-device model, with an approval callback that runs before each call the model makes:
+
+```swift
+let tools = try await client.listLanguageModelTools {
+    tool, arguments in await askUserToApprove(tool, arguments)
+}
+let session = LanguageModelSession(
+    tools: tools,
+    instructions: "Answer weather questions with the tools.")
+let response = try await session.respond(to: "How strong is the sun in Zürich today?")
+```
+
+The framework is designed so you can link to it without raising your app's deployment target.
+[The `FoundationModelsExample` target](https://github.com/modelcontextprotocol/swift-sdk/tree/main/Examples/foundation-models)
+shows one set of tools used by an on-device `LanguageModelSession` and by external MCP clients against the same data.
+
+### More of the Protocol
+
+1.0 also implements:
+
+- **Skills**, served by a server and loaded by a client that verifies their size, digest, and frontmatter.
+- **MCP Apps**: servers serve the interactive `ui://` views of their tools, and clients read them with their Content Security Policy.
+- **Server Cards**, a document that describes a server, served next to its endpoint and fetched and checked by clients.
+- **Tasks**, for long-running tool calls that a client can poll, update, and cancel,
+  in both the 2025-11-25 form and the 2026-07-28 tasks extension.
+- **Multi round-trip requests**, where a server asks the client for input, such as an elicitation,
+  by returning a result instead of sending a request, and the client retries with the answer.
+- **Authorization** for `HTTPClientTransport`: OAuth 2.1 with discovery and dynamic client registration,
+  client credentials and JWT bearer grants, enterprise-managed authorization, and DPoP-bound tokens.
+
+[The roadmap](https://github.com/modelcontextprotocol/swift-sdk/blob/main/ROADMAP.md) lists each
+specification proposal (SEP) the SDK implements, with its API.
+
+## What's Next
+
+Upcoming work includes the MCP Events extension, the View-Host bridge of MCP Apps, and checks for
+the revision of Beta extensions that a peer declares. [The roadmap](https://github.com/modelcontextprotocol/swift-sdk/blob/main/ROADMAP.md#planned)
+tracks these and what remains for each.
+
+## Get involved
+
+The MCP Swift SDK is open source, and we'd love to hear how you use it.
+Read [the documentation](https://swiftpackageindex.com/modelcontextprotocol/swift-sdk/documentation/mcp),
+try [the examples](https://github.com/modelcontextprotocol/swift-sdk/tree/main/Examples),
+and share feedback through [GitHub issues](https://github.com/modelcontextprotocol/swift-sdk/issues).
+[The contribution guide](https://github.com/modelcontextprotocol/swift-sdk/blob/main/CONTRIBUTING.md)
+describes how to get started.
+
+## Acknowledgements
+
+The MCP Swift SDK is maintained by [Jean-Matthieu Schaffhauser](https://github.com/jeanmatthieu),
+[Andrey Velichkevich](https://github.com/andreyvelich), [Varun Kumar](https://github.com/varun06),
+[Can Arik](https://github.com/canarik), and [Akhil Choran Balan](https://github.com/akhilcb),
+together with the broader MCP community. Huge shout out to everyone who made this release possible!
+
+Special thank you to [Mattt](https://github.com/mattt), who started the project in February 2025,
+[Ehsan Azish](https://github.com/EhsanAzish80) for his great contributions towards the 1.0 release,
+[Dave MacLachlan](https://github.com/dmaclach), and [Anuj Yamdagni](https://github.com/AnujYamdagni)
+for their help with performance investigations!
