@@ -15,7 +15,7 @@ To start things off, our guest contributor shares the story of building a real-t
 >
 > It started with a simple problem: I park my motorcycle on the street and wanted to know if anyone was messing with it or riding off with it. I have a $20 Wi-Fi camera in my window, pointed at the bike. A Swift app on a Jetson Orin Nano running Linux reads the camera's video stream and runs a DeepStream pipeline that decodes it and runs object detection on every frame.
 >
-> The initial version of this project was written in Python, and I wanted to see how Swift would handle the same job. Swift's C interoperability lets a small C shim pass bounding boxes and tracking IDs to Swift, which exposes them as an AsyncStream.
+> I initially wrote the project in Python, and I wanted to see how Swift would handle the same job. Swift's C interoperability lets a small C shim pass bounding boxes and tracking IDs to Swift, which exposes them as an AsyncStream.
 >
 > In my [April comparison](https://mihaichiorean.com/blog/hard-part-of-swift-on-jetson/) of the two versions, both kept up with the camera at about 21 frames per second. The difference showed up elsewhere: the Swift process used about half as much CPU and about 15% less memory. On a board where 8 GB is shared between the CPU and the models, every megabyte Swift doesn't use is a megabyte the model can.
 >
