@@ -102,7 +102,7 @@ walks through stdio and HTTP servers and clients, and the repository includes ru
 
 ## Highlights
 
-### A High-Level Server API
+### A high-level server API
 
 You register tools, prompts, resources, and completions one at a time, and the server takes care of
 the protocol around them: listing, dispatch, argument checks, and capabilities. A tool's arguments
