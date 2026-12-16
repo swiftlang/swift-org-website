@@ -19,7 +19,7 @@ To start things off, our guest contributor shares the story of building a real-t
 >
 > In my [April comparison](https://mihaichiorean.com/blog/hard-part-of-swift-on-jetson/) of the two versions, both kept up with the camera at about 21 frames per second. The difference showed up elsewhere: the Swift process used about half as much CPU and about 15% less memory. On a board where 8 GB is shared between the CPU and the models, every megabyte Swift doesn't use is a megabyte the models can.
 >
-> Since then, my kids bumped the camera. The detector could still find the bike, but the zone I'd drawn around its parking spot now pointed at the wrong patch of street. So the detector now checks a few stable landmarks in the image and adjusts for small shifts. It tells me when the camera has moved, and I can move or redraw the zones in an iOS app I built. The detector and the app share a Swift package with the zone types and validation code.
+> Since then, my kids have bumped the camera. The detector could still find the bike, but the zone I'd drawn around its parking spot now pointed at the wrong patch of street. So the detector now checks a few stable landmarks in the image and adjusts for small shifts. It tells me when the camera has moved, and I can move or redraw the zones in an iOS app I built. The detector and the app share a Swift package with the zone types and validation code.
 >
 > I wrote about the camera shifts and the iPhone app in [Swift on Jetson, seven months later](https://mihaichiorean.com/blog/swift-on-jetson-seven-months-later/). The [detector source](https://github.com/mihai-chiorean/deepstream-swift-detector) is on GitHub.
 >
