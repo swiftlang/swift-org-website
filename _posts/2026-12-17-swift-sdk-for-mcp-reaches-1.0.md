@@ -177,7 +177,7 @@ built on SwiftNIO that serves stateful sessions and stateless requests from one 
 ### Foundation Models
 
 On macOS 26, iOS 26, iPadOS 26, and visionOS 26 and later, the SDK connects MCP to
-[the Foundation Models](https://developer.apple.com/documentation/foundationmodels) framework in both directions.
+the [Foundation Models framework](https://developer.apple.com/documentation/foundationmodels) in both directions.
 
 A server can publish an existing `FoundationModels.Tool` unchanged. Its `@Generable` arguments become
 the MCP input schema, so the same tool serves a local `LanguageModelSession` and remote MCP clients:
