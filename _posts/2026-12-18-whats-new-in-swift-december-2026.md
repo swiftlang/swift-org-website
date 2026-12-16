@@ -46,7 +46,7 @@ Now on to other news about Swift:
 
 
 ## 🧬 Swift Evolution
-The Swift project adds new language features through the [Swift Evolution process](https://www.swift.org/swift-evolution/). These are some of the proposals recently accepted for a future Swift release.
+The Swift project adds new language features through the [Swift Evolution process](/swift-evolution/). These are some of the proposals recently accepted for a future Swift release.
 
 **Recently accepted:**
 - [SE-0569](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0569-move-toplevelencoder-and-topleveldecoder-to-the-stdlib.md) Move `TopLevelEncoder` and `TopLevelDecoder` to the standard library - These protocols let libraries work with any encoder, whether JSON, property lists, or a third-party format, but they've lived in Combine, which is only available on Apple platforms. Now part of the standard library, they're available on every platform Swift supports, including Linux, Windows, Android, and WebAssembly.
