@@ -9,7 +9,7 @@ category: "Digest"
 
 Welcome to "What's new in Swift," a curated digest of releases, videos, and discussions in the Swift project and community.
 
-To start things off, our guest contributor shares the story of building a real-time object detector in Swift, and how it compares to an earlier version written in Python:
+To start things off, our guest contributor shares the story of building a real-time object detector in Swift and how it compares to an earlier version written in Python:
 
 > Hi, I'm Mihai. Earlier this year I blogged about running Swift on an NVIDIA Jetson for AI inference, and I've been running it ever since.
 >
