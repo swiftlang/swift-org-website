@@ -30,7 +30,7 @@ Now on to other news about Swift:
 ## 🎥 Videos to watch
 * [Vapor 5 is actually here](https://www.youtube.com/watch?v=rBDD70jV2EY). Tim Condon explains why Vapor 5 waited on new features like noncopyable types, which turn mistakes such as leaving a connection open into compile errors. Since Vapor adopted `Sendable`, it hasn't had a single data-race crash report.
 * [Getting physical: Using Swift for 3D printing](https://www.youtube.com/watch?v=R8ZMJGliYyQ). Eric Bariaux live-codes printable parts in Swift with [Cadova](https://www.cadova.org), from a drill-bit organizer to custom tags. Because the 3D models are Swift code, you can diff them, branch them, and keep them in Git.
-* Speaking of the community-developed Cadova project, they've uploaded a new [getting started tutorial](https://www.youtube.com/watch?v=1PL_vc61Kmc) to take you from an empty package to a printable model on macOS, Linux, or Windows, with a live preview in VS Code.
+* Speaking of the community-developed Cadova project, its maintainers have uploaded a new [getting-started tutorial](https://www.youtube.com/watch?v=1PL_vc61Kmc) to take you from an empty package to a printable model on macOS, Linux, or Windows, with a live preview in VS Code.
 
 ## 🌍 Around the ecosystem
 * The official [Swift SDK for the Model Context Protocol](https://github.com/modelcontextprotocol/swift-sdk/releases/tag/1.0.0-rc.1) has reached its first 1.0 release candidate, passing all client and server conformance tests. It runs on Apple platforms and Linux, and can expose Foundation Models tools as MCP tools.
