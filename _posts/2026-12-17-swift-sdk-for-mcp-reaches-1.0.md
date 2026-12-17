@@ -4,7 +4,7 @@ published: true
 date: 2026-12-17 13:00:00
 title: 'The Official Swift SDK for MCP Reaches 1.0'
 author: [jeanmatthieu, andreyvelich, varun06, dsp]
-category: 'Community'
+category: 'Developer Tools'
 ---
 
 _This guest blog post is written by maintainers of the Model Context Protocol and its Swift SDK._
