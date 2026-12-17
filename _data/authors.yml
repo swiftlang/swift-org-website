@@ -694,7 +694,7 @@ jeanmatthieu:
 andreyvelich:
     name: Andrey Velichkevich
     github: andreyvelich
-    about: "Andrey is a maintainer of the MCP Swift SDK, Kubernetes, and Kubeflow projects."
+    about: "Andrey is a maintainer of the Swift SDK for MCP, Kubernetes, and Kubeflow projects."
 
 varun06:
     name: Varun Kumar
