@@ -21,8 +21,9 @@ to any MCP client, and MCP clients that connect your app to any MCP server, on e
 
 The 1.0 release stabilizes the SDK's API and adds support for the latest MCP specification.
 The MCP project has also named it [a Tier 1 SDK](https://modelcontextprotocol.io/community/sdk-tiers),
-meaning it is now fully supported (including issue triage within 2 business days and critical bug
-resolution within 7 days), and it scores 100% for both clients and servers
+meaning it is now fully supported (including support for the new MCP features by the day it's released,
+issue triage within 2 business days, and critical bug resolution within 7 days).
+The Swift SDK for MCP scores 100% for both clients and servers
 [on the official MCP conformance suite](https://github.com/modelcontextprotocol/conformance).
 
 ## Why Swift for MCP
@@ -164,7 +165,7 @@ try await server.addResourceTemplate(
 
 Each `add` method returns a registration whose `remove()` takes the item away again. Adding or
 removing one while the server runs sends the matching `list_changed` notification to connected clients,
-in both protocol eras. When you need full control, `setHandler(for:_:)` still installs a handler for any MCP method.
+in both specification revisions. When you need full control, `setHandler(for:_:)` still installs a handler for any MCP method.
 
 On the client, timeouts and retries are opt-in settings: a per-request timeout that can reset when
 progress arrives, and a retry policy with exponential backoff and `Retry-After` handling that,
@@ -244,9 +245,14 @@ Specification Enhancement Proposal (SEP) the SDK implements, with its API.
 
 ## What's next
 
-Upcoming work includes the MCP Events extension, the View-Host bridge of MCP Apps, and checks for
-the revision of Beta extensions that a peer declares. [The roadmap](https://github.com/modelcontextprotocol/swift-sdk/blob/main/ROADMAP.md#planned)
-tracks these and what remains for each.
+Next, we're adding [the MCP Events extension](https://modelcontextprotocol.io/seps/3415-events-extension),
+so agents can react to things like a new email or a push to a repo. We're also adding support
+[for MCP Apps](https://modelcontextprotocol.io/seps/1865-mcp-apps-interactive-user-interfaces-for-mcp)
+in MCP clients, so they can show interactive interfaces alongside the model's response.
+
+The next MCP specification is expected on March 30, 2027, and we plan to support it on release day.
+[The Swift SDK roadmap](https://github.com/modelcontextprotocol/swift-sdk/blob/main/ROADMAP.md#planned)
+tracks this work and what remains for each item.
 
 ## Give us your feedback
 
