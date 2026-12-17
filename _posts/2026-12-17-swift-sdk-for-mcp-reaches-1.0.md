@@ -1,7 +1,7 @@
 ---
 layout: new-layouts/post
 published: true
-date: 2026-12-17 9:00:00
+date: 2026-12-17 13:00:00
 title: 'The Official Swift SDK for MCP Reaches 1.0'
 author: [jeanmatthieu, andreyvelich, varun06, dsp]
 category: 'Community'
