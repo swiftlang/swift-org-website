@@ -42,7 +42,7 @@ the app that talks to the model. Swift is a good fit for both:
 
 ## Getting started
 
-You'll need Swift 6.2.3 or later, which comes with Xcode 26.2. For Apple platforms, set your
+You'll need Swift 6.2.3 or later, which you can [install from swift.org](https://www.swift.org/install/). For Apple platforms, set your
 minimum versions in `Package.swift` to macOS 15 and iOS 18 or later, for example `platforms: [.macOS("15.0"), .iOS("18.0")]`.
 
 Add the package to your `Package.swift`:
