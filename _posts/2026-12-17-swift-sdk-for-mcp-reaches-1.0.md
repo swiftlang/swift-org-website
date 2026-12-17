@@ -260,7 +260,7 @@ is a good place to start.
 The Swift SDK for MCP is maintained by [Jean-Matthieu Schaffhauser](https://github.com/jeanmatthieu),
 [Andrey Velichkevich](https://github.com/andreyvelich), [Varun Kumar](https://github.com/varun06),
 [Can Arik](https://github.com/canarik), and [Akhil Choran Balan](https://github.com/akhilcb),
-together with the broader MCP community. Huge shout out to everyone who made this release possible!
+together with the broader MCP community. Huge shout-out to everyone who made this release possible!
 
 Special thanks to [Mattt](https://github.com/mattt), who started the project in February of 2025,
 and to [Ehsan Azish](https://github.com/EhsanAzish80) for his great contributions to the 1.0 release.
