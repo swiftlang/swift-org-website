@@ -7,7 +7,7 @@ author: [jeanmatthieu, andreyvelich, varun06, dsp]
 category: 'Community'
 ---
 
-_This guest blog post is written by members of the Model Context Protocol project who maintain the Swift SDK for MCP._
+_This guest blog post is written by maintainers of the Model Context Protocol and its Swift SDK._
 
 The [Model Context Protocol](https://modelcontextprotocol.io) (MCP) is an open protocol that lets
 applications built on large language models discover and call tools, read resources, and use prompts
@@ -40,6 +40,9 @@ the app that talks to the model. Swift is a good fit for both:
   and the client offers typed methods such as `listTools()` and `callTool(name:arguments:)`.
 
 ## Getting started
+
+You'll need Swift 6.2.3 or later, which comes with Xcode 26.2. For Apple platforms, set your
+minimum versions in `Package.swift` to macOS 15 and iOS 18 or later, for example `platforms: [.macOS("15.0"), .iOS("18.0")]`.
 
 Add the package to your `Package.swift`:
 
@@ -87,6 +90,7 @@ can call `greet`.
 On the other side, a client connects to a server and calls its tools:
 
 ```swift
+import Foundation
 import MCP
 
 let client = Client(name: "my-app", version: "1.0.0")
@@ -106,7 +110,7 @@ walks through stdio and HTTP servers and clients, and the repository includes ru
 ### A high-level server API
 
 Register each tool, prompt, resource, and completion, and the server handles listing, dispatch,
-argument validation, and capability declaration. A tool's arguments
+argument decoding, and capability declaration. A tool's arguments
 can decode into a `Decodable` type, and its result can be an `Encodable` value. The server
 sends that value as structured content and as JSON text:
 
@@ -244,14 +248,12 @@ Upcoming work includes the MCP Events extension, the View-Host bridge of MCP App
 the revision of Beta extensions that a peer declares. [The roadmap](https://github.com/modelcontextprotocol/swift-sdk/blob/main/ROADMAP.md#planned)
 tracks these and what remains for each.
 
-## Get involved
+## Give us your feedback
 
-The Swift SDK for MCP is open source, and we'd love to hear how you use it.
-Read [the documentation](https://swiftpackageindex.com/modelcontextprotocol/swift-sdk/documentation/mcp),
-try [the examples](https://github.com/modelcontextprotocol/swift-sdk/tree/main/Examples),
-and share feedback through [GitHub issues](https://github.com/modelcontextprotocol/swift-sdk/issues).
-[The contribution guide](https://github.com/modelcontextprotocol/swift-sdk/blob/main/CONTRIBUTING.md)
-describes how to get started.
+If something doesn't work the way you expect, let us know in our
+[issue tracker](https://github.com/modelcontextprotocol/swift-sdk/issues). And if you'd like to
+help out, the [contribution guide](https://github.com/modelcontextprotocol/swift-sdk/blob/main/CONTRIBUTING.md)
+is a good place to start.
 
 ## Acknowledgments
 
@@ -260,7 +262,10 @@ The Swift SDK for MCP is maintained by [Jean-Matthieu Schaffhauser](https://gith
 [Can Arik](https://github.com/canarik), and [Akhil Choran Balan](https://github.com/akhilcb),
 together with the broader MCP community. Huge shout out to everyone who made this release possible!
 
-Special thank you to [Mattt](https://github.com/mattt), who started the project in February 2025,
-[Ehsan Azish](https://github.com/EhsanAzish80) for his great contributions towards the 1.0 release,
-[Dave MacLachlan](https://github.com/dmaclach), and [Anuj Yamdagni](https://github.com/AnujYamdagni)
-for their help with performance investigations!
+Special thanks to [Mattt](https://github.com/mattt), who started the project in February of 2025,
+and to [Ehsan Azish](https://github.com/EhsanAzish80) for his great contributions to the 1.0 release.
+Thanks also to former maintainers [Carl Peaslee](https://github.com/carlpeaslee),
+[Maksym Mova](https://github.com/movetz), and [Stephen Tallent](https://github.com/stallent), to
+[Dave MacLachlan](https://github.com/dmaclach) and [Anuj Yamdagni](https://github.com/AnujYamdagni)
+for their help with performance investigations, and to [Felix Weinberger](https://github.com/felixweinberger)
+and [Paul Carleton](https://github.com/pcarleton) for reviewing the Tier 1 assessment.
