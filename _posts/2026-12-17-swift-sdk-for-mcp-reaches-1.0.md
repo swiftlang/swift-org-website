@@ -20,7 +20,7 @@ in collaboration with Apple. With it, you can write MCP servers that make your S
 to any MCP client, and MCP clients that connect your app to any MCP server, on every Apple platform and on Linux.
 
 The 1.0 release stabilizes the SDK's API and adds support for the latest MCP specification.
-The MCP project has also achieved [the Tier 1 status](https://blog.modelcontextprotocol.io/posts/swift-sdk-tier-1/),
+The MCP project has [named it a Tier 1 status](https://blog.modelcontextprotocol.io/posts/swift-sdk-tier-1/),
 meaning it is now fully supported (including support for the new MCP features by the day it's released,
 issue triage within 2 business days, and critical bug resolution within 7 days).
 The Swift SDK for MCP scores 100% for both clients and servers
