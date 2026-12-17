@@ -5,6 +5,12 @@ date: 2026-12-17 13:00:00
 title: 'The Official Swift SDK for MCP Reaches 1.0'
 author: [jeanmatthieu, andreyvelich, varun06, dsp]
 category: 'Developer Tools'
+featured-image:
+  url: '/assets/images/swift-sdk-for-mcp-reaches-1.0/swift-sdk-for-mcp@2x.png'
+  alt: 'Graphic titled Swift SDK for MCP 1.0 showing a brief Swift code snippet that creates, configures, and runs an MCP server'
+featured-image-dark:
+  url: '/assets/images/swift-sdk-for-mcp-reaches-1.0/swift-sdk-for-mcp@2x.png'
+  alt: 'Graphic titled Swift SDK for MCP 1.0 showing a brief Swift code snippet that creates, configures, and runs an MCP server'
 ---
 
 _This guest blog post is written by maintainers of the Model Context Protocol and its Swift SDK._
