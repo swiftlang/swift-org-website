@@ -1,7 +1,7 @@
 ---
 layout: new-layouts/post
 published: true
-date: 2026-12-18 9:00:00
+date: 2026-12-18 13:30:00
 title: "What's new in Swift: December 2026 Edition"
 author: [mihai-chiorean, davelester]
 category: "Digest"
@@ -21,7 +21,7 @@ To start things off, our guest contributor shares the story of building a real-t
 >
 > Since then, my kids have bumped the camera. The detector could still find the bike, but the zone I'd drawn around its parking spot now pointed at the wrong patch of street. So the detector now checks a few stable landmarks in the image and adjusts for small shifts. It tells me when the camera has moved, and I can move or redraw the zones in an iOS app I built. The detector and the app share a Swift package with the zone types and validation code.
 >
-> I wrote about the camera shifts and the iPhone app in [Swift on Jetson, seven months later](https://mihaichiorean.com/blog/swift-on-jetson-seven-months-later/). The [detector source](https://github.com/mihai-chiorean/deepstream-swift-detector) is on GitHub.
+> I wrote about the camera shifts and the iPhone app in [Swift on Jetson, seven months later](https://mihaichiorean.com/blog/swift-on-jetson-seven-months-later/). The [detector source](https://github.com/mihai-chiorean/watchfuleye) is on GitHub.
 >
 > &mdash; Mihai Chiorean
 
