@@ -686,6 +686,12 @@ samkhouri:
     github: bkhouri
     about: "Sam is a contributor to Swift Package Manager and is a member of the Contributor Experience Workgroup, where he helps organize the Swift Google Summer of Code program."
 
+mihai-chiorean:
+    name: Mihai Chiorean
+    github: mihai-chiorean
+    gravatar: 1838a5f790ca25a6b4dc37e759f3c785d50e141b744ca4705762ebb85887193f
+    about: "Mihai builds edge AI systems, from camera-based detectors to robots that respond to voice. He co-founded Wendy Labs and served as its CTO."
+
 jeanmatthieu:
     name: Jean-Matthieu Schaffhauser
     github: jeanmatthieu
