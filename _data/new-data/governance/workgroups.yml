@@ -46,6 +46,11 @@ cards:
     links:
       - text: "Read more"
         url: "/testing-workgroup"
+  - title: "WebAssembly"
+    content: "Maintaining WebAssembly as an officially supported platform for the Swift language."
+    links:
+      - text: "Read more"
+        url: "/wasm-workgroup"
   - title: "Swift.org Website"
     content: "Guiding the evolution of the Swift.org website including development and content."
     links:
