@@ -18,6 +18,10 @@
   description: Cursor is an AI-native editor that supports Swift through the Swift extension.
   link: https://cursor.com/home
   guide: /documentation/articles/getting-started-with-cursor-swift.html
+- name: JetBrains IDEs
+  description: JetBrains IDEs such as IntelliJ IDEA support Swift through Flexible Swift, a commercial third-party plugin with code completion, SourceKit-LSP support and an LLDB debugger.
+  link: https://plugins.jetbrains.com/plugin/31023-flexible-swift
+  guide: https://www.ilscipio.com/en/intellij-plugin/flexible-swift/
 - name: Other Editors
   description: Any editor that supports the Language Server Protocol (LSP) can use SourceKit-LSP to provide intelligent editor functionality for Swift.
   link: https://github.com/swiftlang/sourcekit-lsp/tree/main/Documentation/Editor%20Integration.md
